@@ -1,0 +1,6 @@
+**/__mocks__/
+**/__snapshots__/
+**/fixtures/
+**/*.map
+**/pnpm-lock.yaml
+**/.local-packages/
