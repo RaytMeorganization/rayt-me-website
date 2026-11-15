@@ -20,6 +20,26 @@ export const PLAN_THEME_ENTITLEMENTS = {
   business: { namedPacks: 10, customThemes: 1, companyBrandedThemes: 1 },
 } as const;
 
+/** Free 1 community; Pro and Business 3 (per employee on Business). */
+export const PLAN_COMMUNITY_CAPS = {
+  basic: 1,
+  pro: 3,
+  business: 3,
+} as const;
+
+/** Free sees 1 visitor per month; Pro and Business are unlimited. */
+export const PLAN_PROFILE_VIEW_CAPS = {
+  basic: 1,
+  pro: null,
+  business: null,
+} as const;
+
+export const PLAN_ANONYMOUS_RATINGS = {
+  basic: false,
+  pro: true,
+  business: true,
+} as const;
+
 export const MOBILE_PLAN_DISPLAY = [
   {
     code: 'basic' as const,
@@ -34,6 +54,8 @@ export const MOBILE_PLAN_DISPLAY = [
       'QR code profile sharing',
       'Basic reputation score',
       '5 card themes',
+      '1 community',
+      'One visitor alert per month — names on Pro',
     ],
   },
   {
@@ -48,6 +70,9 @@ export const MOBILE_PLAN_DISPLAY = [
       '10 card themes',
       'One custom theme',
       'One company-branded theme',
+      'Anonymous ratings',
+      'Up to 3 communities',
+      'Unlimited profile visitors',
       'Full category breakdown',
       'NFC tap sharing',
       'Professional Snapshot card',
@@ -68,6 +93,8 @@ export const MOBILE_PLAN_DISPLAY = [
       'Expanded card themes',
       'Custom theme',
       'Company-branded theme',
+      'Up to 3 communities per employee',
+      'Unlimited profile visitors for every employee',
       'Organization roster & invites',
       'Business workspace on the web',
       'Team reputation overview',
