@@ -24,6 +24,10 @@ import {
 import { storeUrlForUserAgent } from '@/lib/store-links'
 import { cn } from '@/lib/utils'
 import { BUSINESS_MIN_SEATS, clampBusinessSeats } from '@/lib/business-seats'
+import {
+  MARKETING_PLAN_FEATURES,
+  marketingPlanFeatureLabel,
+} from '@/lib/marketing-plan-features'
 
 const ctaPrimary =
   'bg-violet-600 text-white shadow-[0_0_40px_-10px_rgba(139,92,246,0.8)] hover:bg-violet-500'
@@ -53,7 +57,7 @@ export function GetStartedPlansPanel({
     employees: number
   }) => void
 }) {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const { user } = useAuth()
   const { plans: catalogPlans } = usePublicPlanCatalog()
 
@@ -103,7 +107,7 @@ export function GetStartedPlansPanel({
     price: string
     detail: string
     blurb: string
-    features: string[]
+    features: readonly string[]
     recommended?: boolean
   }[] = [
     {
@@ -112,7 +116,7 @@ export function GetStartedPlansPanel({
       price: formatUsd(0),
       detail: t('getStartedFreeForever'),
       blurb: t('getStartedBasicBlurb'),
-      features: ['Unlimited ratings received', 'Public virtual card', 'Core themes'],
+      features: MARKETING_PLAN_FEATURES.basic,
     },
     {
       id: 'pro',
@@ -121,7 +125,7 @@ export function GetStartedPlansPanel({
       detail: period,
       recommended: true,
       blurb: t('getStartedProBlurb'),
-      features: ['Unlimited ratings received', 'More monthly ratings given', 'Custom theme'],
+      features: MARKETING_PLAN_FEATURES.pro,
     },
     {
       id: 'business',
@@ -129,7 +133,7 @@ export function GetStartedPlansPanel({
       price: formatUsd(businessTotal),
       detail: `${period}${employees > 1 ? ` · ${t('getStartedSeats').replace('{count}', String(employees))}` : ''}`,
       blurb: '',
-      features: ['Team admin controls', 'Company-branded theme', 'Per-employee pricing'],
+      features: MARKETING_PLAN_FEATURES.business,
     },
   ]
 
@@ -256,7 +260,7 @@ export function GetStartedPlansPanel({
                 {plan.features.map(feature => (
                   <li key={feature} className="flex items-start gap-2">
                     <CheckIcon className="mt-0.5 size-4 shrink-0" />
-                    {feature}
+                    {marketingPlanFeatureLabel(feature, locale)}
                   </li>
                 ))}
               </ul>

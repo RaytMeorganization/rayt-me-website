@@ -18,7 +18,7 @@ export const LANDING_FAQ_ITEMS = [
   },
   {
     q: 'Can ratings be anonymous?',
-    a: "Yes. Raters can choose to submit feedback anonymously, and profile owners control what's shown publicly versus kept private, without losing the rating's contribution to the score.",
+    a: 'Pro and Business can submit ratings anonymously. Profile owners still control what is public, and the rating still counts toward the score.',
   },
   {
     q: 'How does RaytME prevent fake or manipulated ratings?',

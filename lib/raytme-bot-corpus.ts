@@ -59,13 +59,25 @@ const RULES: BotPassage[] = [
     locale: 'en',
     href: '/',
     rule: true,
-    text: 'Communities require a Pro or Business plan. Basic accounts cannot open profession communities.',
+    text: 'Basic includes 1 community. Pro and Business include up to 3 communities, per employee on Business.',
   },
   {
     locale: 'ar',
     href: '/',
     rule: true,
-    text: 'المجتمعات تتطلب خطة Pro أو Business. حساب Basic لا يفتح مجتمعات المهن.',
+    text: 'خطة Basic تشمل مجتمعاً واحداً. Pro وBusiness تصل إلى 3 مجتمعات، لكل موظف في Business.',
+  },
+  {
+    locale: 'en',
+    href: '/',
+    rule: true,
+    text: 'The monthly cap applies only to ratings you give: Basic 25, Pro 60, Business 50 per employee. Ratings received are unlimited on every plan.',
+  },
+  {
+    locale: 'ar',
+    href: '/',
+    rule: true,
+    text: 'السقف الشهري ينطبق فقط على التقييمات التي تمنحها: Basic 25، وPro 60، وBusiness 50 لكل موظف. التقييمات المستلمة بلا حد على كل الخطط.',
   },
 ]
 

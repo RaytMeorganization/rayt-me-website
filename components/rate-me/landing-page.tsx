@@ -4,7 +4,6 @@ import {
   createContext,
   useContext,
   useEffect,
-  useSyncExternalStore,
   useState,
   type ComponentPropsWithoutRef,
 } from "react";
@@ -102,9 +101,11 @@ import { usePublicPlanCatalog } from "@/hooks/use-public-plan-catalog";
 import { YearlyBillingOfferDialog } from "@/components/product/yearly-billing-offer-dialog";
 import { cn } from "@/lib/utils";
 import { FooterSocialLinks } from "@/components/rate-me/footer-social-links";
+import { SecuritySection } from "@/components/rate-me/security-section";
 import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/store-links";
 import { BUSINESS_MIN_SEATS, clampBusinessSeats } from "@/lib/business-seats";
-import { localePath, splitLocalePath } from "@/lib/locale-routes";
+import { MARKETING_PLAN_FEATURES } from "@/lib/marketing-plan-features";
+import { localePath } from "@/lib/locale-routes";
 import { useI18n } from "@/components/product/providers";
 
 type LandingLocaleValue = {
@@ -116,20 +117,6 @@ const LandingLocale = createContext<LandingLocaleValue>({
   arabic: false,
   setArabic: () => {},
 });
-
-function subscribeLocale(onStoreChange: () => void) {
-  window.addEventListener("storage", onStoreChange);
-  window.addEventListener("rate-me-locale-change", onStoreChange);
-  return () => {
-    window.removeEventListener("storage", onStoreChange);
-    window.removeEventListener("rate-me-locale-change", onStoreChange);
-  };
-}
-
-function getLocaleSnapshot() {
-  // The landing has its own /ar URL, so the URL decides the language.
-  return splitLocalePath(window.location.pathname).locale === "ar";
-}
 
 function useLandingLocale() {
   return useContext(LandingLocale);
@@ -686,6 +673,7 @@ function ResourcesMenu() {
       {open ? (
         <div className="absolute start-0 top-full z-50 min-w-40 rounded-2xl border border-white/10 bg-[#0c0912]/95 p-2 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl">
           {[
+            { label: "Security", href: "#security" },
             { label: "Privacy", href: "/privacy" },
             { label: "Terms", href: "/terms" },
             { label: "Acceptable Use", href: "/acceptable-use" },
@@ -1747,12 +1735,7 @@ function Pricing() {
             recommended: false,
             highlight: false,
             blurb: "For individuals getting started.",
-            features: [
-              "Unlimited ratings received",
-              "25 ratings given / month",
-              "5 card themes",
-              "Public virtual card",
-            ],
+            features: MARKETING_PLAN_FEATURES.basic,
             href: getStartedPath({ plan: "basic", interval: billingInterval }),
             cta: "Get started",
             ctaClassName: buttonVariants({
@@ -1768,12 +1751,7 @@ function Pricing() {
             recommended: true,
             highlight: true,
             blurb: "For professionals who share often.",
-            features: [
-              "Unlimited ratings received",
-              "60 ratings given / month",
-              "Many themes",
-              "Custom theme",
-            ],
+            features: MARKETING_PLAN_FEATURES.pro,
             href: getStartedPath({ plan: "pro", interval: billingInterval }),
             cta: billingInterval === "month" ? "Subscribe" : "Go Pro",
             ctaClassName: buttonVariants({
@@ -1789,12 +1767,7 @@ function Pricing() {
             recommended: false,
             highlight: false,
             blurb: null,
-            features: [
-              "Unlimited ratings received",
-              "50 ratings given / employee",
-              "Company-branded theme",
-              "Team admin controls",
-            ],
+            features: MARKETING_PLAN_FEATURES.business,
             href: getStartedPath({
               plan: "business",
               interval: billingInterval,
@@ -1968,11 +1941,9 @@ function Pricing() {
 export default function RateMeLanding() {
   const animationScope = useLandingAnimations();
   const { locale } = useI18n();
-  const arabic = useSyncExternalStore(
-    subscribeLocale,
-    getLocaleSnapshot,
-    () => locale === "ar",
-  );
+  // Same value the layout SSR'd. Do not read window.location here: /ar is rewritten
+  // to /, so the browser path and the request locale can disagree during hydrate.
+  const arabic = locale === "ar";
   const setArabic = (value: boolean) => {
     window.localStorage.setItem("rate-me-locale", value ? "ar" : "en");
     // Full navigation to the matching language URL (/ or /ar) so the server renders it.
@@ -2316,6 +2287,7 @@ export default function RateMeLanding() {
           </div>
           <Separator />
         </section>
+        <SecuritySection />
         <section
           id="pricing"
           className="mx-auto max-w-7xl px-5 py-28 lg:px-8 lg:py-36"
@@ -2397,6 +2369,7 @@ export default function RateMeLanding() {
                   { label: "How it Works", href: "#how" },
                   { label: "Communities", href: "#communities" },
                   { label: "Pricing", href: "#pricing" },
+                  { label: "Security", href: "#security" },
                   { label: "For Teams", href: "#business" },
                 ],
               },

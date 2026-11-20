@@ -20,6 +20,18 @@ test('Super Voter is not a weight multiplier', () => {
   assert.match(answer.text, /does not multiply rating weight/i)
 })
 
+test('Basic includes one community', () => {
+  const answer = answerRaytmeBot('How many communities does Basic get?', 'en')
+  assert.match(answer.text, /1 community/i)
+  assert.doesNotMatch(answer.text, /cannot open profession communities/i)
+})
+
+test('ratings-given caps are per plan', () => {
+  const answer = answerRaytmeBot('How many ratings can I give on Pro?', 'en')
+  assert.match(answer.text, /Pro 60/)
+  assert.match(answer.text, /unlimited/i)
+})
+
 test('a privacy-only phrase quotes the privacy page', () => {
   const answer = answerRaytmeBot(
     'Do you share personal information for cross-context behavioral advertising?',

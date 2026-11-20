@@ -1,3 +1,5 @@
+import { MARKETING_PLAN_FEATURE_AR } from "@/lib/marketing-plan-features";
+
 const originalText = new WeakMap<Text, string>();
 const originalAttr = new WeakMap<Element, string>();
 
@@ -326,6 +328,24 @@ export const arabicCopy: Record<string, string> = {
   Themes: "الثيمات",
   Usage: "الاستخدام",
 
+  // Security
+  Security: "الأمان",
+  "Protected at every layer.": "محمي في كل طبقة.",
+  "RaytME runs on the same infrastructure that already guards the web — Cloudflare at the edge, AWS for encrypted media, GoDaddy for private hosting, Stripe for payments, and Twilio for phone checks.":
+    "يعمل RaytME على البنية نفسها التي تحمي الويب أصلاً — Cloudflare على الحافة، وAWS للوسائط المشفّرة، وGoDaddy للاستضافة الخاصة، وStripe للمدفوعات، وTwilio للتحقق من الهاتف.",
+  "Edge security and bot protection": "أمن الحافة والحماية من الروبوتات",
+  "Encrypted object storage": "تخزين كائنات مشفّر",
+  "Dedicated hosting and DNS": "استضافة مخصصة ونظام أسماء النطاقات",
+  "Card checkout — numbers never touch RaytME": "دفع البطاقات — الأرقام لا تمر عبر RaytME",
+  "Phone verification": "التحقق من الهاتف",
+  "Private phone and email never travel in a QR or NFC payload.":
+    "الهاتف والبريد الخاصان لا ينتقلان أبداً داخل حمولة QR أو NFC.",
+  "Reputation scores are computed on the server, not on the device.":
+    "تُحسب درجات السمعة على الخادم، لا على الجهاز.",
+  "Web rating is guarded by Cloudflare Turnstile.":
+    "تقييم الويب محمي بـ Cloudflare Turnstile.",
+  "Report a vulnerability": "أبلغ عن ثغرة",
+
   // Pricing
   "Start building your reputation.": "ابدأ ببناء سمعتك.",
   USD: "USD",
@@ -374,8 +394,8 @@ export const arabicCopy: Record<string, string> = {
   "Anyone you've had a real professional interaction with — managers, clients, collaborators, vendors, or peers. Ratings are weighted differently depending on the nature of that relationship.":
     "أي شخص كانت لك معه علاقة مهنية حقيقية — مدير أو عميل أو متعاون أو مورّد أو زميل. وتُرجَّح التقييمات بحسب طبيعة تلك العلاقة.",
   "Can ratings be anonymous?": "هل يمكن أن تكون التقييمات مجهولة؟",
-  "Yes. Raters can choose to submit feedback anonymously, and profile owners control what's shown publicly versus kept private, without losing the rating's contribution to the score.":
-    "نعم. يمكن للمقيّمين إرسال الملاحظات دون الكشف عن هويتهم، ويتحكم صاحب الملف بما يظهر علناً وما يبقى خاصاً، دون أن يفقد التقييم أثره في الدرجة.",
+  "Pro and Business can submit ratings anonymously. Profile owners still control what is public, and the rating still counts toward the score.":
+    "يمكن لخطتي Pro وBusiness إرسال التقييمات دون كشف الهوية. ويبقى لصاحب الملف التحكم بما يظهر علناً، ويُحتسب التقييم في الدرجة.",
   "How does RaytME prevent fake or manipulated ratings?": "كيف يمنع RaytME التقييمات المزيفة أو المتلاعب بها؟",
   "A built-in anti-manipulation engine detects patterns like rating rings, brigading, or low-context raters; relationship-type weighting naturally discounts unverified or low-trust inputs; and every account has a monthly cap on ratings given, so no one can flood the system with fake positive reviews.":
     "محرك مدمج لمكافحة التلاعب يرصد أنماطاً مثل حلقات التقييم أو الهجوم المنسّق أو المقيّمين منخفضي السياق؛ وترجيح نوع العلاقة يخفّض تلقائياً المدخلات غير الموثّقة أو منخفضة الثقة؛ ولكل حساب سقف شهري للتقييمات الممنوحة، فلا يمكن إغراق النظام بتقييمات إيجابية مزيفة.",
@@ -437,6 +457,8 @@ export const arabicCopy: Record<string, string> = {
   "Close RaytME Bot": "إغلاق RaytME Bot",
   "Hi — I'm RaytME Bot. Ask about scores, plans, or the pages on this site.":
     "مرحباً — أنا RaytME Bot. اسأل عن الدرجات أو الخطط أو صفحات هذا الموقع.",
+
+  ...MARKETING_PLAN_FEATURE_AR,
 };
 
 function shouldSkipText(node: Text) {

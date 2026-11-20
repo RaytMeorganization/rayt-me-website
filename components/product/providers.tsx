@@ -22,17 +22,14 @@ type AuthValue = {
 const AuthContext = createContext<AuthValue | null>(null)
 
 export function Providers({ children, initialLocale = 'en' }: { children: React.ReactNode; initialLocale?: Locale }) {
-  // /ar URLs are server-rendered in Arabic; sync storage before children read it.
-  const [locale, setLocaleState] = useState<Locale>(() => {
-    if (initialLocale === 'ar' && typeof window !== 'undefined') window.localStorage.setItem('rate-me-locale', 'ar')
-    return initialLocale
-  })
+  const [locale, setLocaleState] = useState<Locale>(initialLocale)
   const [user, setUser] = useState<User | null>(null)
   const [loading, setLoading] = useState(true)
   const pathname = usePathname()
   const router = useRouter()
 
   useEffect(() => {
+    if (initialLocale === 'ar') window.localStorage.setItem('rate-me-locale', 'ar')
     const saved = window.localStorage.getItem('rate-me-locale')
     const { locale: urlLocale, path } = splitLocalePath(window.location.pathname)
     if (isLocalizedPath(path)) {
@@ -44,7 +41,7 @@ export function Providers({ children, initialLocale = 'en' }: { children: React.
     }
     const timer = window.setTimeout(() => { if (saved === 'ar') setLocaleState('ar') }, 0)
     return () => window.clearTimeout(timer)
-  }, [])
+  }, [initialLocale])
 
   const setLocale = useCallback((next: Locale) => {
     window.localStorage.setItem('rate-me-locale', next)
