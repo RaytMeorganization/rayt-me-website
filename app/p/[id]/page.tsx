@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { PublicCard } from '@/components/product/public-card'
 import { api, ApiError } from '@/lib/api'
 import { siteUrl } from '@/lib/site'
+import { IOS_APP_STORE_APP_ID } from '@/lib/store-links'
 import type { PublicProfile } from '@/lib/types'
 
 /** Resolves to `null` on 404 so callers can raise `notFound()` before any streaming starts. */
@@ -43,6 +44,11 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
         images: profile.avatarUrl ? [{ url: profile.avatarUrl }] : undefined,
       },
       twitter: { card: profile.avatarUrl ? 'summary_large_image' : 'summary', title: `${profile.name} — RaytME`, description },
+      // Smart App Banner "OPEN" hands this argument to the installed app.
+      itunes: {
+        appId: IOS_APP_STORE_APP_ID,
+        appArgument: url,
+      },
     }
   } catch {
     return { title: 'Professional profile — RaytME', robots: { index: false, follow: false } }

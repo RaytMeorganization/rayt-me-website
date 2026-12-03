@@ -7,7 +7,8 @@ export function GET() {
     ? [
         {
           appID: `${teamId}.me.rate.rayt`,
-          paths: ['/p/*'],
+          // Claim profile cards only — keep `/p/:id/rate` on the website.
+          paths: ['/p/*', 'NOT /p/*/rate', 'NOT /p/*/rate/*'],
         },
       ]
     : []
@@ -22,6 +23,7 @@ export function GET() {
     {
       headers: {
         'content-type': 'application/json',
+        // Apple fetches AASA without redirects; keep it easily cacheable but refreshable.
         'cache-control': 'public, max-age=3600',
       },
     },

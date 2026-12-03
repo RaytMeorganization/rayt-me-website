@@ -10,7 +10,11 @@ import { MarketingShell } from '@/components/product/marketing-shell'
 import { ScoreRing } from '@/components/product/score-ring'
 import { useAuth, useI18n } from '@/components/product/providers'
 import { cardThemeSurface } from '@/lib/card-theme'
-import { APP_STORE_URL, PLAY_STORE_URL } from '@/lib/store-links'
+import {
+  appStoreUrlForProfile,
+  openInAppProfileUrl,
+  playStoreUrlForProfile,
+} from '@/lib/store-links'
 import type { PublicProfile } from '@/lib/types'
 
 export function PublicCard({ profile }: { profile: PublicProfile }) {
@@ -146,10 +150,15 @@ export function PublicCard({ profile }: { profile: PublicProfile }) {
             </div>
           ) : null}
           <div className="mt-5 flex flex-wrap justify-center gap-3">
-            <a className={buttonVariants()} href={APP_STORE_URL}>
+            {openInAppProfileUrl(profile.id) ? (
+              <a className={buttonVariants()} href={openInAppProfileUrl(profile.id)!}>
+                Open in RaytME
+              </a>
+            ) : null}
+            <a className={buttonVariants({ variant: 'outline' })} href={appStoreUrlForProfile(profile.id)}>
               App Store
             </a>
-            <a className={buttonVariants({ variant: 'outline' })} href={PLAY_STORE_URL}>
+            <a className={buttonVariants({ variant: 'outline' })} href={playStoreUrlForProfile(profile.id)}>
               Google Play
             </a>
           </div>

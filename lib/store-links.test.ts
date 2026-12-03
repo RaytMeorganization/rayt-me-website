@@ -4,7 +4,10 @@ import {
   APP_STORE_URL,
   IOS_APP_STORE_APP_ID,
   PLAY_STORE_URL,
+  openInAppProfileUrl,
+  playStoreUrlForProfile,
   storeUrlForUserAgent,
+  universalProfileUrl,
 } from './store-links'
 
 test('iPhone and iPad agents open the public Rayt Me App Store listing', () => {
@@ -27,4 +30,11 @@ test('Android agents stay on Google Play, not the App Store listing', () => {
 test('non-Android agents, including desktop, use the iOS listing only', () => {
   assert.equal(storeUrlForUserAgent('Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0)'), APP_STORE_URL)
   assert.equal(storeUrlForUserAgent(null), APP_STORE_URL)
+})
+
+test('profile share helpers keep the opaque id and open-in-app scheme', () => {
+  assert.equal(openInAppProfileUrl('demo-omar'), 'raytme://profile/demo-omar')
+  assert.equal(universalProfileUrl('demo-omar'), 'https://raytme.me/p/demo-omar')
+  assert.match(playStoreUrlForProfile('demo-omar'), /utm_content%3Ddemo-omar|utm_content=demo-omar/)
+  assert.equal(openInAppProfileUrl('bad/id'), null)
 })
