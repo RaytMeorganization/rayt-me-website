@@ -1,12 +1,12 @@
-const RAYT_LINKEDIN_URL = "https://www.linkedin.com/company/raytme2026";
-const RAYT_FACEBOOK_URL =
-  "https://www.facebook.com/profile.php?id=61593961442024";
-const RAYT_INSTAGRAM_URL = "https://www.instagram.com/rayt_me/";
+const RAYT_LINKEDIN_URL = 'https://www.linkedin.com/company/raytme2026'
+const RAYT_FACEBOOK_URL = 'https://www.facebook.com/raytmeapp/'
+const RAYT_INSTAGRAM_URL = 'https://www.instagram.com/rayt_me/'
+const RAYT_TIKTOK_URL = 'https://www.tiktok.com/@raytme.me'
 
 const socialLinks = [
   {
     href: RAYT_LINKEDIN_URL,
-    label: "RaytME on LinkedIn",
+    label: 'RaytME on LinkedIn',
     icon: (
       <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
         <path
@@ -18,7 +18,7 @@ const socialLinks = [
   },
   {
     href: RAYT_FACEBOOK_URL,
-    label: "RaytME on Facebook",
+    label: 'RaytME on Facebook',
     icon: (
       <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
         <path
@@ -30,7 +30,7 @@ const socialLinks = [
   },
   {
     href: RAYT_INSTAGRAM_URL,
-    label: "RaytME on Instagram",
+    label: 'RaytME on Instagram',
     icon: (
       <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
         <path
@@ -40,7 +40,19 @@ const socialLinks = [
       </svg>
     ),
   },
-] as const;
+  {
+    href: RAYT_TIKTOK_URL,
+    label: 'RaytME on TikTok',
+    icon: (
+      <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.3 6.34 6.34 0 0 0 9.49 21.64a6.34 6.34 0 0 0 6.34-6.34V8.77a8.19 8.19 0 0 0 4.76 1.52V6.84a4.84 4.84 0 0 1-.999-.15z"
+        />
+      </svg>
+    ),
+  },
+] as const
 
 export function FooterSocialLinks() {
   return (
@@ -58,5 +70,5 @@ export function FooterSocialLinks() {
         </a>
       ))}
     </div>
-  );
+  )
 }

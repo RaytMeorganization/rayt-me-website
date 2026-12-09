@@ -253,34 +253,46 @@ const SOLUTIONS_SPRITE = "/landing/solutions/solutions-sprite.png";
 
 const solutionItems = [
   {
-    href: "#how",
-    title: "A card that stays current",
-    copy: "Update once. Your RaytME profile stays right when a title, number, or company changes.",
-    bgPosition: "0% top",
-  },
-  {
-    href: "#how",
-    title: "Ratings that carry weight",
-    copy: "Honest feedback from people you've worked with — not everyone a five.",
-    bgPosition: "25% top",
-  },
-  {
-    href: "#share",
-    title: "Share anywhere you work",
-    copy: "QR, WhatsApp, link, or email signature. Connect without a printed card.",
-    bgPosition: "50% top",
-  },
-  {
-    href: "#business",
-    title: "Built for teams",
-    copy: "Give every employee a verified professional identity and a reputation that travels.",
+    href: "/teams",
+    title: "Digital cards for teams",
+    copy: "Equip every employee with a verified RaytME card and a team dashboard.",
     bgPosition: "75% top",
   },
   {
-    href: "#how",
-    title: "Never lose a contact",
-    copy: "Save who you meet. Search your list later and reach out when it matters.",
+    href: "/rate-your-manager",
+    title: "Anonymous manager feedback",
+    copy: "Credibility-weighted ratings with optional anonymity for Pro and Business.",
+    bgPosition: "25% top",
+  },
+  {
+    href: "/professionals",
+    title: "Verified professional ratings",
+    copy: "For lawyers, consultants, and specialists who need a reputation that travels.",
+    bgPosition: "0% top",
+  },
+  {
+    href: "/compare",
+    title: "Compare card apps",
+    copy: "See how RaytME differs from HiHello, Blinq, and BCard.",
+    bgPosition: "50% top",
+  },
+  {
+    href: "/ar/qatar",
+    title: "Companies in Qatar",
+    copy: "Arabic digital cards and professional ratings for teams in Qatar.",
     bgPosition: "100% top",
+  },
+  {
+    href: "/ar/uae",
+    title: "Companies in the UAE",
+    copy: "Digital cards and verified ratings for teams across the Emirates.",
+    bgPosition: "50% top",
+  },
+  {
+    href: "/ar/saudi-arabia",
+    title: "Companies in Saudi Arabia",
+    copy: "Arabic professional identity and team reputation for Saudi organizations.",
+    bgPosition: "0% top",
   },
   {
     href: "#communities",
@@ -620,7 +632,7 @@ function SolutionsMenu() {
       {open ? (
         <div className="fixed inset-x-4 top-[3.6rem] z-50 mx-auto max-w-7xl pt-2 lg:inset-x-8">
           <div className="rounded-2xl border border-white/10 bg-black/95 p-5 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.85)] backdrop-blur-xl">
-            <div className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3 xl:grid-cols-6">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3 xl:grid-cols-4">
               {solutionItems.map((item) => (
                 <a
                   key={item.title}

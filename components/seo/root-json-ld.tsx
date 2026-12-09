@@ -1,8 +1,10 @@
 import { buildRootJsonLdGraph } from '@/lib/seo'
+import { requestLocale } from '@/lib/request-locale'
 
 /** Machine-readable site graph for Google rich results (FAQ, organization, app). */
-export function RootJsonLd() {
-  const graph = buildRootJsonLdGraph()
+export async function RootJsonLd() {
+  const locale = await requestLocale()
+  const graph = buildRootJsonLdGraph(locale)
   return (
     <script
       type="application/ld+json"

@@ -15,6 +15,27 @@ export const arabicCopy: Record<string, string> = {
   "One community, always expanding": "مجتمع واحد يتوسع باستمرار",
   "Grouped by profession and location, searchable the moment you need someone.": "مجمّع حسب المهنة والموقع، وقابل للبحث عندما تحتاج إلى شخص.",
   Solutions: "الحلول",
+  "Digital cards for teams": "بطاقات رقمية للفرق",
+  "Equip every employee with a verified RaytME card and a team dashboard.":
+    "زوّد كل موظف ببطاقة RaytME موثّقة ولوحة تحكم للفريق.",
+  "Anonymous manager feedback": "ملاحظات مجهولة عن المدير",
+  "Credibility-weighted ratings with optional anonymity for Pro and Business.":
+    "تقييمات مرجّحة بالمصداقية مع خيار إخفاء الهوية لـ Pro وBusiness.",
+  "Verified professional ratings": "تقييمات مهنية موثّقة",
+  "For lawyers, consultants, and specialists who need a reputation that travels.":
+    "للمحامين والمستشارين والمتخصصين الذين يحتاجون سمعة تنتقل معهم.",
+  "Compare card apps": "مقارنة تطبيقات البطاقات",
+  "See how RaytME differs from HiHello, Blinq, and BCard.":
+    "اكتشف كيف يختلف RaytME عن HiHello وBlinq وBCard.",
+  "Companies in Qatar": "شركات في قطر",
+  "Arabic digital cards and professional ratings for teams in Qatar.":
+    "بطاقات رقمية عربية وتقييمات مهنية لفرق في قطر.",
+  "Companies in the UAE": "شركات في الإمارات",
+  "Digital cards and verified ratings for teams across the Emirates.":
+    "بطاقات رقمية وتقييمات موثّقة لفرق في الإمارات.",
+  "Companies in Saudi Arabia": "شركات في السعودية",
+  "Arabic professional identity and team reputation for Saudi organizations.":
+    "هوية مهنية عربية وسمعة فرق للمؤسسات في السعودية.",
   "A card that stays current": "بطاقة تبقى محدّثة",
   "Update once. Your RaytME profile stays right when a title, number, or company changes.":
     "حدّث مرة واحدة. يبقى ملف RaytME صحيحاً عندما يتغيّر المسمى أو الرقم أو الشركة.",

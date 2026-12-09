@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { AI_VISIBILITY_SITEMAP_PATHS } from '@/lib/ai-visibility-pages'
 import { LOCALIZED_PATHS, localeAlternates, localePath } from '@/lib/locale-routes'
 import { siteUrl } from '@/lib/site'
 
@@ -18,8 +19,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages },
     }))
   })
+
+  const aiVisibility = AI_VISIBILITY_SITEMAP_PATHS.map((path) => ({
+    url: siteUrl(path),
+    lastModified: now,
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
+  }))
+
   return [
     ...localized,
+    ...aiVisibility,
     {
       url: siteUrl('/p/demo-omar-al-kuwari'),
       lastModified: now,

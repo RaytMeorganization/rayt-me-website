@@ -3,10 +3,12 @@
 ## What the site already ships
 
 - `app/robots.ts` — allows `/`, blocks private dashboards; points to sitemap
-- `app/sitemap.ts` — home, legal pages, demo profile, sign-in/up when enabled
+- `app/sitemap.ts` — home, legal pages, AI-visibility pages, demo profile
+- `app/llms.txt/route.ts` — plain-text briefing for AI assistants
 - `app/layout.tsx` — titles, Open Graph, Twitter, canonical, optional **Google site verification** meta
-- `components/seo/root-json-ld.tsx` — JSON-LD: `WebSite`, `Organization`, `WebPage`, `SoftwareApplication`, `FAQPage` (matches public FAQ on the landing page)
+- `components/seo/root-json-ld.tsx` — JSON-LD: `WebSite`, `Organization`, `WebPage`, `SoftwareApplication`, `FAQPage` (EN on `/`, AR on `/ar`)
 - Landing FAQ copy: `lib/landing-faq.ts` (single source for UI + structured data)
+- Ops checklist for Cloudflare AI bots + Bing/GSC sitemap: [AI_VISIBILITY_OPS.md](./AI_VISIBILITY_OPS.md)
 
 ## Google Search Console (one-time, after deploy)
 

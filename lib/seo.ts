@@ -1,16 +1,30 @@
 import { localeAlternates } from '@/lib/locale-routes'
+import { landingFaqForLocale } from '@/lib/landing-faq'
 import type { Locale } from '@/lib/types'
 import type { Metadata } from 'next'
 
-import { LANDING_FAQ_ITEMS } from '@/lib/landing-faq'
 import { SITE_ORIGIN, siteUrl } from '@/lib/site'
-import { APP_STORE_URL, IOS_APP_STORE_APP_ID } from '@/lib/store-links'
+import { APP_STORE_URL, IOS_APP_STORE_APP_ID, PLAY_STORE_URL } from '@/lib/store-links'
 
 const DEFAULT_TITLE = 'RaytME — Virtual Business Card & Professional Reputation'
 const DEFAULT_DESCRIPTION =
   'Your RaytME profile is your virtual business card. Share it, connect instantly, and carry a portable professional reputation that stays current.'
 
+/** Arabic home title/description (F5) — English home stays unchanged. */
+const AR_HOME_TITLE = '‏RaytME — بطاقة أعمال رقمية وسمعة مهنية موثّقة'
+const AR_HOME_DESCRIPTION =
+  'ملفك على RaytME هو بطاقة أعمالك الرقمية: شاركه برمز QR، واحفظ جهات اتصالك، واحصل على تقييمات مهنية تبقى معك أينما عملت.'
+
 const OG_IMAGE_PATH = '/icon.svg'
+
+const ORGANIZATION_SAME_AS = [
+  'https://www.linkedin.com/company/raytme2026',
+  'https://www.instagram.com/rayt_me/',
+  'https://www.facebook.com/raytmeapp/',
+  'https://www.tiktok.com/@raytme.me',
+  'https://apps.apple.com/app/rayt-me/id6821832114',
+  PLAY_STORE_URL,
+] as const
 
 function defaultOpenGraphImages() {
   const url = siteUrl(OG_IMAGE_PATH)
@@ -92,15 +106,17 @@ export function buildRootMetadata(): Metadata {
 /** Landing page metadata (canonical + OG URL); does not change on-page copy. */
 export function buildHomePageMetadata(locale: Locale = 'en'): Metadata {
   const alternates = localeAlternates('/', locale)
+  const title = locale === 'ar' ? AR_HOME_TITLE : DEFAULT_TITLE
+  const description = locale === 'ar' ? AR_HOME_DESCRIPTION : DEFAULT_DESCRIPTION
   return {
-    title: DEFAULT_TITLE,
-    description: DEFAULT_DESCRIPTION,
+    title: { absolute: title },
+    description,
     alternates,
     openGraph: {
       url: alternates.canonical,
       locale: locale === 'ar' ? 'ar' : 'en_US',
-      title: DEFAULT_TITLE,
-      description: DEFAULT_DESCRIPTION,
+      title,
+      description,
       images: defaultOpenGraphImages(),
     },
   }
@@ -112,7 +128,9 @@ export function buildPublicPageMetadata(options: {
   path: `/${string}`
   /** Auth/funnel pages: keep links followable but out of the index. */
   noindex?: boolean
+  locale?: Locale
 }): Metadata {
+  const locale = options.locale ?? 'en'
   const canonical = siteUrl(options.path)
   return {
     title: options.title,
@@ -124,6 +142,7 @@ export function buildPublicPageMetadata(options: {
       description: options.description,
       url: canonical,
       type: 'website',
+      locale: locale === 'ar' ? 'ar' : 'en_US',
       images: defaultOpenGraphImages(),
     },
     twitter: {
@@ -134,11 +153,19 @@ export function buildPublicPageMetadata(options: {
   }
 }
 
-export function buildRootJsonLdGraph() {
+export function buildRootJsonLdGraph(locale: Locale = 'en') {
+  const faqItems = landingFaqForLocale(locale)
+  const homePath = locale === 'ar' ? '/ar' : '/'
+  const homeUrl = siteUrl(homePath)
+  // Prefer https://raytme.me/#faq (with slash) for the English home FAQ id.
+  const faqId = locale === 'ar' ? `${homeUrl}#faq` : `${SITE_ORIGIN}/#faq`
+  const pageTitle = locale === 'ar' ? AR_HOME_TITLE : DEFAULT_TITLE
+  const pageDescription = locale === 'ar' ? AR_HOME_DESCRIPTION : DEFAULT_DESCRIPTION
+
   const faqPage = {
     '@type': 'FAQPage',
-    '@id': `${SITE_ORIGIN}/#faq`,
-    mainEntity: LANDING_FAQ_ITEMS.map((item) => ({
+    '@id': faqId,
+    mainEntity: faqItems.map((item) => ({
       '@type': 'Question',
       name: item.q,
       acceptedAnswer: { '@type': 'Answer', text: item.a },
@@ -168,18 +195,18 @@ export function buildRootJsonLdGraph() {
           '@type': 'ImageObject',
           url: siteUrl(OG_IMAGE_PATH),
         },
-        sameAs: ['https://raytme.me'],
+        sameAs: [...ORGANIZATION_SAME_AS],
       },
       {
         '@type': 'WebPage',
-        '@id': `${SITE_ORIGIN}/#webpage`,
-        url: SITE_ORIGIN,
-        name: DEFAULT_TITLE,
-        description: DEFAULT_DESCRIPTION,
+        '@id': `${homeUrl}#webpage`,
+        url: homeUrl,
+        name: pageTitle,
+        description: pageDescription,
         isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
         about: { '@id': `${SITE_ORIGIN}/#organization` },
-        mainEntity: { '@id': `${SITE_ORIGIN}/#faq` },
-        inLanguage: 'en',
+        mainEntity: { '@id': faqId },
+        inLanguage: locale === 'ar' ? 'ar' : 'en',
         primaryImageOfPage: {
           '@type': 'ImageObject',
           url: siteUrl(OG_IMAGE_PATH),
@@ -189,13 +216,13 @@ export function buildRootJsonLdGraph() {
             '@type': 'WebPageElement',
             isAccessibleForFree: true,
             name: 'Pricing',
-            url: `${SITE_ORIGIN}/#pricing`,
+            url: `${homeUrl}#pricing`,
           },
           {
             '@type': 'WebPageElement',
             isAccessibleForFree: true,
             name: 'FAQ',
-            url: `${SITE_ORIGIN}/#faq`,
+            url: faqId,
           },
         ],
       },
@@ -205,16 +232,37 @@ export function buildRootJsonLdGraph() {
         name: 'RaytME',
         applicationCategory: 'BusinessApplication',
         operatingSystem: 'iOS, Android, Web',
-        offers: {
-          '@type': 'Offer',
-          price: '0',
-          priceCurrency: 'USD',
-          description: 'Free download; optional Pro and Business membership purchased on raytme.me (not in-app on mobile stores).',
-        },
+        offers: [
+          { '@type': 'Offer', name: 'Basic', price: '0', priceCurrency: 'USD' },
+          {
+            '@type': 'Offer',
+            name: 'Pro',
+            price: '6',
+            priceCurrency: 'USD',
+            priceSpecification: {
+              '@type': 'UnitPriceSpecification',
+              price: '6',
+              priceCurrency: 'USD',
+              unitText: 'per month',
+            },
+          },
+          {
+            '@type': 'Offer',
+            name: 'Business',
+            price: '5',
+            priceCurrency: 'USD',
+            priceSpecification: {
+              '@type': 'UnitPriceSpecification',
+              price: '5',
+              priceCurrency: 'USD',
+              unitText: 'per employee per month',
+            },
+          },
+        ],
         description:
           'A virtual business card and portable professional reputation profile you can share by link, QR, or email signature.',
         url: SITE_ORIGIN,
-        downloadUrl: APP_STORE_URL,
+        downloadUrl: [APP_STORE_URL, PLAY_STORE_URL],
       },
       faqPage,
     ],
