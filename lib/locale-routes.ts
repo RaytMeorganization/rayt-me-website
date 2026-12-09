@@ -12,6 +12,21 @@ export const LOCALIZED_PATHS = [
   '/delete-account',
 ] as const
 
+/**
+ * English-only marketing pages (AI visibility). Never inherit a saved Arabic
+ * preference into RTL chrome — the language control can still send users to /ar.
+ */
+export const ENGLISH_ONLY_PATHS = [
+  '/teams',
+  '/rate-your-manager',
+  '/professionals',
+  '/compare',
+] as const
+
+export function isEnglishOnlyPath(path: string) {
+  return (ENGLISH_ONLY_PATHS as readonly string[]).includes(path)
+}
+
 export const LOCALE_HEADER = 'x-rayt-locale'
 
 export function isLocalizedPath(path: string) {

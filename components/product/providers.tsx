@@ -7,7 +7,12 @@ import { usePathname, useRouter } from 'next/navigation'
 import { api } from '@/lib/api'
 import { dictionaries } from '@/lib/i18n'
 import { WEB_SIGN_IN_DISABLED } from '@/lib/web-sign-in'
-import { isLocalizedPath, localePath, splitLocalePath } from '@/lib/locale-routes'
+import {
+  isEnglishOnlyPath,
+  isLocalizedPath,
+  localePath,
+  splitLocalePath,
+} from '@/lib/locale-routes'
 import type { Locale, User } from '@/lib/types'
 
 type I18nValue = { locale: Locale; setLocale: (locale: Locale) => void; t: (key: keyof typeof dictionaries.en) => string }
@@ -32,6 +37,11 @@ export function Providers({ children, initialLocale = 'en' }: { children: React.
     if (initialLocale === 'ar') window.localStorage.setItem('rate-me-locale', 'ar')
     const saved = window.localStorage.getItem('rate-me-locale')
     const { locale: urlLocale, path } = splitLocalePath(window.location.pathname)
+    // English-only solution pages stay LTR English even if Arabic was saved earlier.
+    if (urlLocale === 'en' && isEnglishOnlyPath(path)) {
+      setLocaleState('en')
+      return
+    }
     if (isLocalizedPath(path)) {
       // Pages with their own Arabic URL: the URL decides; a saved Arabic preference opens /ar.
       if (urlLocale === 'en' && saved === 'ar') {
@@ -50,6 +60,12 @@ export function Providers({ children, initialLocale = 'en' }: { children: React.
       // Full navigation so the server renders the matching language URL (lang/dir, canonical).
       // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- full reload needed: lang/dir come from the server
       window.location.assign(`${localePath(path, next)}${window.location.search}${window.location.hash}`)
+      return
+    }
+    if (isEnglishOnlyPath(path) && next === 'ar') {
+      // No /ar twin for these pages — take the visitor to the Arabic home instead of flipping RTL.
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- full reload for lang/dir
+      window.location.assign('/ar')
       return
     }
     setLocaleState(next)

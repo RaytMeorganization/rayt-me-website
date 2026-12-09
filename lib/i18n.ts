@@ -141,7 +141,7 @@ export const dictionaries = {
     settingsIntro: 'Keep your professional details, privacy choices, and verification current.',
     settingsProceedToApp: 'Proceed to the mobile app',
     settingsProceedToAppHelp:
-      'Your card, QR, NFC, ratings, and My List live in the RaytME app. Store links will open the published app when listing is live.',
+      'Your card, QR, NFC, ratings, and My List live in the RaytME app. Download the app from the App Store or Google Play.',
     appStoreBadge: 'Download on the App Store',
     playStoreBadge: 'Get it on Google Play',
     editProfile: 'Edit profile',
@@ -520,7 +520,7 @@ export const dictionaries = {
     settingsIntro: 'حدّث بياناتك المهنية وخيارات الخصوصية وحالة التحقق.',
     settingsProceedToApp: 'انتقل إلى تطبيق الجوال',
     settingsProceedToAppHelp:
-      'بطاقتك ورمز QR وNFC والتقييمات وقائمتك في تطبيق RaytME. ستفتح روابط المتجر التطبيق المنشور عند توفره.',
+      'بطاقتك ورمز QR وNFC والتقييمات وقائمتك في تطبيق RaytME. حمّل التطبيق من App Store أو Google Play.',
     appStoreBadge: 'تنزيل من App Store',
     playStoreBadge: 'تنزيل من Google Play',
     editProfile: 'تعديل الملف',

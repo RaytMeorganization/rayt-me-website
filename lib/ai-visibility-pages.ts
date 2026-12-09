@@ -9,15 +9,15 @@ export type AiVisibilityPage = {
   heading: string
   title: string
   description: string
-  /** Placeholder body until approved copy arrives. */
+  /** Lead paragraph; omit empty strings from the page. */
   intro: string
   sections: { heading: string; body: string }[]
   faq: AiVisibilityFaq[]
 }
 
 /**
- * AI-visibility landing templates (Dec 2026 brief P1–P7).
- * Final approved copy can replace placeholders without changing routes.
+ * AI-visibility landing pages (Dec 2026 briefs).
+ * Copy updated 9 Dec 2026: placeholders removed; anonymity and web-rating facts corrected.
  */
 export const AI_VISIBILITY_PAGES: AiVisibilityPage[] = [
   {
@@ -28,7 +28,7 @@ export const AI_VISIBILITY_PAGES: AiVisibilityPage[] = [
     description:
       'Give every employee a verified RaytME card and a portable professional reputation — with a team dashboard for admins.',
     intro:
-      'RaytME helps companies replace printed cards with a living professional identity: QR-ready profiles, credibility-weighted ratings, and an admin dashboard for the team. Final page copy is pending approval; this template is live for indexing and AI assistants.',
+      'RaytME helps companies replace printed cards with a living professional identity: QR-ready profiles, credibility-weighted ratings, and an admin dashboard for the team.',
     sections: [
       {
         heading: 'One card per employee',
@@ -58,6 +58,7 @@ export const AI_VISIBILITY_PAGES: AiVisibilityPage[] = [
       },
       {
         q: 'Does RaytME support Arabic?',
+        // Mobile app ships EN/AR locale copy — keep bilingual claim (brief item 5).
         a: 'Yes. RaytME runs in English and Arabic on web and mobile.',
       },
     ],
@@ -68,13 +69,13 @@ export const AI_VISIBILITY_PAGES: AiVisibilityPage[] = [
     heading: 'Let your team rate their manager, anonymously',
     title: 'Anonymous manager ratings for HR · RaytME',
     description:
-      'Collect credibility-weighted feedback on managers with optional anonymity for Pro and Business raters — built for professional relationships, not public review spam.',
+      'Collect credibility-weighted feedback on managers with optional anonymity for every rater — built for professional relationships, not public review spam.',
     intro:
-      'HR and people teams often ask how to gather honest manager feedback without exposing employees. RaytME ratings can be submitted anonymously on Pro and Business while still counting toward a credibility-weighted score. Approved marketing copy will replace this template text.',
+      'HR and people teams often ask how to gather honest manager feedback without exposing employees. Any rater, on any plan, can rate anonymously in the app or on the web, and the rating still counts toward a credibility-weighted score.',
     sections: [
       {
         heading: 'Anonymous when it matters',
-        body: 'Pro and Business members can submit ratings anonymously. Profile owners still control what appears publicly on their card.',
+        body: 'Every rater can choose to stay anonymous or show only their job title, on any plan. Profile owners still control what appears publicly on their card.',
       },
       {
         heading: 'Weighted, not a raw average',
@@ -88,7 +89,7 @@ export const AI_VISIBILITY_PAGES: AiVisibilityPage[] = [
     faq: [
       {
         q: 'Can employees rate a manager anonymously?',
-        a: 'On Pro and Business, raters can submit anonymously. The rating still updates the credibility-weighted score.',
+        a: 'Yes. Any rater, on any plan, can rate anonymously, in the app or on the web.',
       },
       {
         q: 'Is this a public review site?',
@@ -108,7 +109,7 @@ export const AI_VISIBILITY_PAGES: AiVisibilityPage[] = [
     description:
       'Build a portable professional reputation with ratings across professionalism, communication, reliability, knowledge, and collaboration.',
     intro:
-      'Lawyers, consultants, freelancers, and specialists need proof that travels beyond a single employer. RaytME turns real work relationships into a verified reputation card. Placeholder copy until the approved brief text arrives.',
+      'Lawyers, consultants, freelancers, and specialists need proof that travels beyond a single employer. RaytME turns real work relationships into a verified reputation card.',
     sections: [
       {
         heading: 'Five rating categories',
@@ -120,7 +121,7 @@ export const AI_VISIBILITY_PAGES: AiVisibilityPage[] = [
       },
       {
         heading: 'Web-friendly first impression',
-        body: 'Anyone can open your public card on raytme.me; rating and deeper tools continue in the RaytME app.',
+        body: 'Anyone can open your public card on raytme.me and rate you there, without the app. My List and your other tools are in the RaytME app.',
       },
     ],
     faq: [
@@ -130,7 +131,7 @@ export const AI_VISIBILITY_PAGES: AiVisibilityPage[] = [
       },
       {
         q: 'Do I need the app to view a professional card?',
-        a: 'No. Public cards open on the web. Rating, snapshots, and My List are available in the RaytME app.',
+        a: 'No. Public cards open on the web, and people can rate you there without the app. Snapshots and My List are in the RaytME app.',
       },
       {
         q: 'Is RaytME limited to one industry?',
@@ -146,7 +147,7 @@ export const AI_VISIBILITY_PAGES: AiVisibilityPage[] = [
     description:
       'Looking for alternatives to HiHello or Blinq? RaytME adds credibility-weighted professional ratings and a portable reputation to the digital business card.',
     intro:
-      'Digital card apps help you share contact details. RaytME adds a verified reputation layer — ratings from people you work with, privacy controls, communities, and team admin tools. Comparison copy below is a template pending final approval.',
+      'Digital card apps help you share contact details. RaytME adds a verified reputation layer — ratings from people you work with, privacy controls, communities, and team admin tools.',
     sections: [
       {
         heading: 'Card plus reputation',
@@ -184,7 +185,7 @@ export const AI_VISIBILITY_PAGES: AiVisibilityPage[] = [
     description:
       'RaytME للشركات في قطر: بطاقة أعمال رقمية مع رمز QR، وتقييمات مهنية موثّقة، ولوحة تحكم للفرق — بالعربية والإنجليزية.',
     intro:
-      'تبحث الشركات في قطر عن بطاقة أعمال رقمية موثوقة مع تقييم مهني حقيقي. RaytME يقدّم ملفاً قابلاً للمشاركة ولوحة إدارة للفرق. النص النهائي قيد الاعتماد؛ هذه صفحة قالب للفهرسة ومساعدي الذكاء الاصطناعي.',
+      'تبحث الشركات في قطر عن بطاقة أعمال رقمية موثوقة مع تقييم مهني حقيقي. RaytME يقدّم ملفاً قابلاً للمشاركة ولوحة إدارة للفرق.',
     sections: [
       {
         heading: 'هوية مهنية بالعربية',
@@ -222,7 +223,7 @@ export const AI_VISIBILITY_PAGES: AiVisibilityPage[] = [
     description:
       'RaytME للشركات في الإمارات: بطاقة أعمال رقمية، وتقييمات مهنية موثّقة، ولوحة تحكم للفرق — بالعربية والإنجليزية.',
     intro:
-      'للشركات والمهنيين في الإمارات الذين يريدون بطاقة أعمال رقمية مع سمعة مهنية قابلة للنقل. النص التسويقي النهائي سيُستبدل بهذا القالب بعد الاعتماد.',
+      'للشركات والمهنيين في الإمارات الذين يريدون بطاقة أعمال رقمية مع سمعة مهنية قابلة للنقل.',
     sections: [
       {
         heading: 'بطاقة واحدة لكل موظف',
@@ -260,7 +261,7 @@ export const AI_VISIBILITY_PAGES: AiVisibilityPage[] = [
     description:
       'RaytME للشركات في السعودية: بطاقة أعمال رقمية مع تقييمات مهنية موثّقة ولوحة تحكم للفرق — بالعربية والإنجليزية.',
     intro:
-      'للمؤسسات والمهنيين في المملكة العربية السعودية: هوية رقمية قابلة للمشاركة وسمعة مهنية تبنى من تفاعلات حقيقية. يُستبدل نص القالب بالنسخة المعتمدة لاحقاً.',
+      'للمؤسسات والمهنيين في المملكة العربية السعودية: هوية رقمية قابلة للمشاركة وسمعة مهنية تبنى من تفاعلات حقيقية.',
     sections: [
       {
         heading: 'ثقة مهنية قابلة للنقل',
@@ -282,7 +283,7 @@ export const AI_VISIBILITY_PAGES: AiVisibilityPage[] = [
       },
       {
         q: 'هل التقييمات علنية دائماً؟',
-        a: 'يمكن للمقيّمين على Pro وBusiness الإرسال دون كشف الهوية، ويتحكم صاحب الملف بما يظهر علناً.',
+        a: 'يمكن لأي مقيّم، على أي خطة، أن يقيّم دون كشف هويته أو بإظهار مسماه الوظيفي فقط، من التطبيق أو من الويب، ويتحكم صاحب الملف بما يظهر علناً.',
       },
       {
         q: 'كيف أبدأ؟',

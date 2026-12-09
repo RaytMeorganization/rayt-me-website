@@ -34,7 +34,9 @@ export function AiVisibilityArticle({ page }: { page: AiVisibilityPage }) {
         <h1 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
           {page.heading}
         </h1>
-        <p className="mt-5 text-base leading-8 text-muted-foreground">{page.intro}</p>
+        {page.intro.trim() ? (
+          <p className="mt-5 text-base leading-8 text-muted-foreground">{page.intro}</p>
+        ) : null}
 
         <div className="mt-10 space-y-8">
           {page.sections.map((section) => (
