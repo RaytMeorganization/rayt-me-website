@@ -2,27 +2,28 @@
 
 Agent contract for the live product. If this file and the code disagree, the code wins and this file should be updated in the same change.
 
-Three git repositories. Do not import source across them. Shared marketing prices are `@rayt-me/plan-pricing` in each repo’s `.local-packages/rayt-me-shared`.
+Three git repositories under the parent **`Rayt-Me/`** folder. Do not import source across them. Shared marketing prices are **`@rayt-me/plan-pricing`** from `rayt-me-shared` (consumed via each repo’s `.local-packages/rayt-me-shared` after `pnpm build` in shared).
 
-Paths below start at `apps/…` from the `raytme main` workspace. Inside one repo, drop that `apps/rayt-me-<name>/` prefix. This file is copied into each repo’s `docs/PROJECT-INDEX.md`.
+Paths below are sibling dirs: `rayt-me-website/`, `rayt-me-backend/`, `rayt-me-app/` (not `apps/…`). Inside one repo, paths are relative to that package root. This file is copied into each repo’s `docs/PROJECT-INDEX.md`.
 
 ## Identity
 
-- Brand: Rayt Me. Legal entity in `apps/rayt-me-website/lib/company.ts`: **RAYTME LLC**, Wyoming, 30 N Gould St, Ste R, Sheridan, WY 82801.
-- Site: `https://raytme.me`. API: `https://api.raytme.me`. Scheme: `raytme://`. iOS bundle and Android package: `me.rate.rayt`.
+- Brand: Rayt Me. Legal entity in `rayt-me-website/lib/company.ts`: **RAYTME LLC**, Wyoming, 30 N Gould St, Ste R, Sheridan, WY 82801.
+- Site: `https://raytme.me`. API: `https://api.raytme.me`. Scheme: `raytme://`.
+- iOS bundle: `me.rate.rayt`. Android package: `com.raytme.app`.
 - `rate.me` is still an associated domain for `/p/`. New copy uses `raytme.me` and `@raytme.me`.
 - English is the controlling legal language. Published mailboxes are `privacy@`, `security@`, `legal@`, `support@`, and `info@` at `raytme.me`. Do not invent more.
-- iOS does not sell subscriptions. Checkout is on the website. The app shows the same prices.
+- Membership checkout is on the website only (iOS and Android). The app shows the same prices and current tier.
 
 ## Repositories
 
 | Directory | Stack | GitHub |
 |---|---|---|
-| `apps/rayt-me-website` | Next.js 16 App Router, React, pnpm | `RaytMeorganization/rayt-me-website` |
-| `apps/rayt-me-backend` | Fastify, Prisma, PostgreSQL, pnpm | `RaytMeorganization/rayt-me-backend` |
-| `apps/rayt-me-app` | Expo SDK 57, Expo Router | `RaytMeorganization/rayt-me-app` |
+| `rayt-me-website` | Next.js 16 App Router, React, pnpm | `RaytMeorganization/rayt-me-website` |
+| `rayt-me-backend` | Fastify, Prisma, PostgreSQL, pnpm | `RaytMeorganization/rayt-me-backend` |
+| `rayt-me-app` | Expo SDK 57, Expo Router | `RaytMeorganization/rayt-me-app` |
 
-The parent `raytme main/` folder is not a git repo. Commit inside the app directory you changed.
+The parent `Rayt-Me/` folder is not a git repo. Commit inside the app directory you changed.
 
 ## Production deploy
 
@@ -54,6 +55,12 @@ Cookies: same-origin `/backend` proxy uses `Lax`. `COOKIE_SAMESITE=none` require
 
 Website origin override: `NEXT_PUBLIC_SITE_URL`. API `WEB_APP_ORIGIN` defaults to `https://raytme.me` in production.
 
+Website marketing flags (see `docs/SIGNUP-AND-BILLING.md`):
+
+- `NEXT_PUBLIC_WEB_SIGN_UP_DISABLED` — default true (sign-up off unless `false`)
+- `NEXT_PUBLIC_WAITING_LIST=true` — Get Started → `/wait` (off by default)
+- Default Get Started → `/get-started`
+
 ## Website
 
 Browser calls `/backend/*`. `next.config.mjs` rewrites that to the API. No database client in this repo.
@@ -63,18 +70,26 @@ Routes in `app/`:
 | Path | Role |
 |---|---|
 | `/` | Landing. Hero video stays here only |
-| `/p/[id]` | Public card. Rate CTA opens `/p/[id]/rate` (email-verified web rating). No snapshot / My List on web |
-| `/sign-in`, `/sign-up`, `/verify`, `/settings` | Account |
+| `/p/[id]` | Public card preview. Rate CTA opens `/p/[id]/rate` (email OTP + Turnstile). No snapshot / My List on web |
+| `/p/[id]/rate` | Web rating flow |
+| `/get-started` | Default account/plan funnel (when waiting list is off) |
+| `/sign-in`, `/sign-up`, `/forgot-password`, `/verify`, `/settings` | Account (sign-up gated by env) |
+| `/wait`, `/wait/[code]` | Waiting-list campaign (`NEXT_PUBLIC_WAITING_LIST=true`) |
+| `/delete-account` | Store / account deletion instructions |
 | `/accept-invite` | Business invite |
 | `/business-dashboard` | Org admin |
 | `/admin-dashboard` | Platform admin. Reputation lab section id is `engine` |
+| `/teams`, `/rate-your-manager`, `/professionals`, `/compare` | EN-only AI visibility (`ENGLISH_ONLY_PATHS`; LTR lock in `providers.tsx`) |
+| `/ar/qatar`, `/ar/uae`, `/ar/saudi-arabia` | Arabic AI visibility pages |
+| `/llms.txt` | Plain-text briefing for AI assistants |
 | `/legal`, `/privacy`, `/terms`, `/acceptable-use`, `/support` | Legal |
 | `/subprocessors` | Redirects to `/legal` |
 | `/.well-known/apple-app-site-association` | Universal Links |
+| `/.well-known/assetlinks.json` | Android App Links (`com.raytme.app`) |
 
-Product UI: `components/product/`. Landing: `components/rate-me/`. Legal chrome: `components/legal/`. Copy: `lib/i18n.ts`, `lib/legal-docs.ts`, `lib/legal-docs-ar.ts`. Prices: `lib/plan-pricing.ts`.
+Product UI: `components/product/`. Landing: `components/rate-me/`. SEO JSON-LD: `components/seo/`. Legal chrome: `components/legal/`. Copy: `lib/i18n.ts`, `lib/legal-docs.ts`, `lib/legal-docs-ar.ts`. Prices: `@rayt-me/plan-pricing` / `lib/plan-pricing.ts`. Locale helpers: `lib/locale-routes.ts`.
 
-CI: `pnpm lint` (`eslint .`) then `pnpm typecheck`. Errors include `@next/next/no-img-element` and `react-hooks/set-state-in-effect`. Remote images use `next/image` with `unoptimized`. Do not call `setState` synchronously in an effect. Do not commit `next-env.d.ts`.
+CI quality gate: `pnpm lint`, `pnpm typecheck`, `pnpm build`. Errors include `@next/next/no-img-element` and `react-hooks/set-state-in-effect`. Remote images use `next/image` with `unoptimized`. Do not call `setState` synchronously in an effect. Do not commit `next-env.d.ts`.
 
 ## Backend
 
@@ -93,7 +108,7 @@ Public and account:
 
 - Profile, snapshot, phone request, network, disputes, communities, themes, push token
 - `POST /mobile/ratings` — app score write (shared `createRating` service; still requires `x-rayt-client: mobile`)
-- Billing plans and invoices. Mobile `POST /mobile/billing/checkout` stays 403. Website checkout is `POST /billing/checkout`, closed until `BILLING_PROVIDER=endpoint`. See `docs/SIGNUP-AND-BILLING.md`.
+- Billing plans and invoices. Mobile `POST /mobile/billing/checkout` stays 403. Website checkout is `POST /billing/checkout`, closed until `BILLING_PROVIDER=endpoint` plus Stripe secret or `BILLING_CHECKOUT_ENDPOINT`. Portal: `POST /billing/portal`. See `docs/SIGNUP-AND-BILLING.md`.
 
 Web rating (cookie session; separately protected from the mobile gate):
 
@@ -131,6 +146,8 @@ CI: `pnpm exec prisma generate`, `pnpm typecheck`, `pnpm test`.
 
 Guards, in order: engine enabled, mobile header, not self, not blocked, comment moderation, no duplicate in 90 days (409), monthly give cap, verified rater, 10 requests per hour. The server computes `R` and the new score. Clients never send a score.
 
+Web raters use `/web/ratings` with the same category shape after OTP + Turnstile; source is `web`.
+
 ## Reputation
 
 Implemented in `src/services/reputation-engine.ts`.
@@ -145,7 +162,7 @@ Weights: manager 1.15, client 1, employee 0.95, worked_with 0.9, supplier 0.8, m
 
 Credibility is 0.3–1.5 (`credibilityFromHistory`). Fewer than 3 past ratings → 0.8. Mean ≥ 4.9 removes the non-inflation bonus, so an always-5 history stays near the floor. One incoming 5 does not move a new profile to 5.
 
-Super Voter (`super-voter-config.ts`) is a badge, not a weight multiplier and not a paid plan. Defaults: 90-day window, at least 100 unique people, earn at credibility ≥ 1.15, suspend an existing badge below 0.70. A Super Voter colleague is `credibility × 0.90`, not a second multiplier.
+Super Voter (`super-voter-config.ts`) is a **badge only**, not a weight multiplier and not a paid plan. Defaults: 90-day window, at least 100 unique people, earn at credibility ≥ 1.15, suspend an existing badge below 0.70.
 
 Admin lab (`reputation-lab.ts`) is read-only (`writesProfile: false`). Replay matches a stored score within 0.005. Max 500 simulated ratings. Fastify `{ error: "Not Found" }` means the route is missing. `User not found` means the id is not in that database.
 
@@ -153,13 +170,13 @@ Demo ids from the development seed only: `lab-profile-one-five`, `lab-profile-su
 
 ## Plans
 
-From `@rayt-me/plan-pricing`. Caps in `src/services/plan-entitlements.ts`.
+From `@rayt-me/plan-pricing` (`rayt-me-shared` / `.local-packages`). Caps in `src/services/plan-entitlements.ts`.
 
 | Tier | Price | Ratings given / month |
 |---|---|---|
 | Basic | $0 | 25 |
-| Pro | $27 / year | 60 |
-| Business | $21 / employee / year | 50 |
+| Pro | $48 / year ($6 / mo) | 60 |
+| Business | $36 / employee / year ($5 / mo) | 50 |
 
 Received ratings are unlimited. Themes do not change the score. Custom themes require Pro or Business.
 
@@ -180,6 +197,6 @@ EAS project owner `raytme`. Do not hand-edit `ios/` or `android/` when those fol
 
 ## Commands
 
-Website: `pnpm lint`, `pnpm typecheck`. Backend tests: `./node_modules/.bin/vitest` from that repo (`pnpm exec vitest` fails at a parent that is not a package). App: `pnpm verify`.
+Website: `pnpm lint`, `pnpm typecheck`, `pnpm build`. Backend tests: `./node_modules/.bin/vitest` from that repo (`pnpm exec vitest` fails at a parent that is not a package). App: `pnpm verify`.
 
 Do not commit `.env`. Do not force-push `main`. Do not run the development seed against production.

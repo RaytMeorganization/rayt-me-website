@@ -38,3 +38,25 @@ test('profile share helpers keep the opaque id and open-in-app scheme', () => {
   assert.match(playStoreUrlForProfile('demo-omar'), /utm_content%3Ddemo-omar|utm_content=demo-omar/)
   assert.equal(openInAppProfileUrl('bad/id'), null)
 })
+
+test('install handoff writes the universal profile URL when clipboard is available', async () => {
+  const { prepareProfileInstallHandoff } = await import('./store-links')
+  const writes: string[] = []
+  const original = globalThis.navigator
+  Object.defineProperty(globalThis, 'navigator', {
+    configurable: true,
+    value: {
+      clipboard: {
+        writeText: async (value: string) => {
+          writes.push(value)
+        },
+      },
+    },
+  })
+  try {
+    await prepareProfileInstallHandoff('demo-omar')
+    assert.deepEqual(writes, ['https://raytme.me/p/demo-omar'])
+  } finally {
+    Object.defineProperty(globalThis, 'navigator', { configurable: true, value: original })
+  }
+})

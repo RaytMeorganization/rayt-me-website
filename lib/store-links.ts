@@ -74,4 +74,18 @@ export function appStoreUrlForProfile(_profileId?: string): string {
   return IOS
 }
 
+/**
+ * Before sending someone to the store, put the Universal Link on the clipboard so
+ * the first app open can resume into that profile after install + login/signup.
+ */
+export async function prepareProfileInstallHandoff(profileId: string): Promise<void> {
+  const url = universalProfileUrl(profileId)
+  if (!url || typeof navigator === 'undefined' || !navigator.clipboard?.writeText) return
+  try {
+    await navigator.clipboard.writeText(url)
+  } catch {
+    // Clipboard may be blocked; Play referrer / re-opening the link still work.
+  }
+}
+
 export { IOS as APP_STORE_URL, ANDROID as PLAY_STORE_URL }

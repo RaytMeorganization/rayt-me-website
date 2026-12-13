@@ -1,5 +1,7 @@
 # RaytME handover — premium Business Dashboard expansion
 
+> **Historical snapshot (Nov 2026).** Not a living contract. Use `docs/PROJECT-INDEX.md` for current behavior.
+
 ## What shipped
 
 ### 1. Employee reputation history

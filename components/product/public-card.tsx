@@ -14,6 +14,7 @@ import {
   appStoreUrlForProfile,
   openInAppProfileUrl,
   playStoreUrlForProfile,
+  prepareProfileInstallHandoff,
 } from '@/lib/store-links'
 import type { PublicProfile } from '@/lib/types'
 
@@ -21,6 +22,11 @@ export function PublicCard({ profile }: { profile: PublicProfile }) {
   const { t } = useI18n()
   const { user } = useAuth()
   const [logoFailed, setLogoFailed] = useState(false)
+
+  async function openStore(url: string) {
+    await prepareProfileInstallHandoff(profile.id)
+    window.location.assign(url)
+  }
   const isOwner = Boolean(user?.id && user.id === profile.id)
   const surface = cardThemeSurface(profile.theme)
   const title = profile.jobTitle || profile.education?.fieldOfStudy
@@ -155,12 +161,20 @@ export function PublicCard({ profile }: { profile: PublicProfile }) {
                 Open in RaytME
               </a>
             ) : null}
-            <a className={buttonVariants({ variant: 'outline' })} href={appStoreUrlForProfile(profile.id)}>
+            <button
+              type="button"
+              className={buttonVariants({ variant: 'outline' })}
+              onClick={() => void openStore(appStoreUrlForProfile(profile.id))}
+            >
               App Store
-            </a>
-            <a className={buttonVariants({ variant: 'outline' })} href={playStoreUrlForProfile(profile.id)}>
+            </button>
+            <button
+              type="button"
+              className={buttonVariants({ variant: 'outline' })}
+              onClick={() => void openStore(playStoreUrlForProfile(profile.id))}
+            >
               Google Play
-            </a>
+            </button>
           </div>
         </Card>
       </div>

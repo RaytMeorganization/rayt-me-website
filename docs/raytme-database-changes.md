@@ -1,5 +1,7 @@
 # RaytME database changes
 
+> **Historical snapshot (Nov 2026).** Not a living contract. Use `docs/PROJECT-INDEX.md` for current behavior.
+
 ## Migration
 
 `rayt-me-backend/prisma/migrations/20261108010000_network_meeting_location/migration.sql`

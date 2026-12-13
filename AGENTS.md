@@ -12,11 +12,12 @@ This repository is the Next.js marketing site, account dashboards, and privacy-s
 ## Engineering
 
 - Next.js 16 App Router and Server Components by default.
-- Keep `app/page.tsx` thin; product components belong under `components/rate-me`.
-- Every visible string needs English and Arabic; set `lang` and `dir` together.
+- Keep `app/page.tsx` thin; product components belong under `components/rate-me` and `components/product`.
+- Localized routes need English and Arabic; set `lang` and `dir` together. English-only AI pages (`ENGLISH_ONLY_PATHS` in `lib/locale-routes.ts`: `/teams`, `/rate-your-manager`, `/professionals`, `/compare`) stay EN/LTR via `components/product/providers.tsx`.
+- AI visibility routes, `/llms.txt`, and Organization `sameAs` (footer social links) are part of SEO — see `docs/AI_VISIBILITY_OPS.md` and `docs/SEO_AND_SEARCH_CONSOLE.md`.
 - Preserve the existing ink, paper and emerald visual system.
 - Fix TypeScript errors rather than suppressing them.
-- Run `pnpm lint` and `pnpm build`; verify visual changes in a browser.
+- Quality gate: `pnpm lint`, `pnpm typecheck`, and `pnpm build`; verify visual changes in a browser.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

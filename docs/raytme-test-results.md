@@ -1,5 +1,7 @@
 # RaytME test results — premium dashboard expansion
 
+> **Historical snapshot (Nov 2026).** Not a living contract. Use `docs/PROJECT-INDEX.md` for current behavior.
+
 Recorded 7 November 2026. Only commands actually executed are listed.
 
 ## Backend (`rayt-me-backend`)

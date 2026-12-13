@@ -1,6 +1,6 @@
 # SEO strategy (Google Starter Guide alignment)
 
-Based on [Google’s SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide). **Landing page marketing copy is unchanged**; improvements are technical (metadata, crawl, structured data).
+Based on [Google’s SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide). Technical SEO (metadata, crawl, structured data) is the baseline; marketing and AI-visibility pages continue to evolve with product copy — do not treat landing wording as frozen.
 
 ## Realistic timeline (from Google)
 
@@ -16,10 +16,13 @@ Based on [Google’s SEO Starter Guide](https://developers.google.com/search/doc
 | Sitemap submit | Manual step in Search Console (`/sitemap.xml`) |
 | Canonical / duplicate URLs | `buildHomePageMetadata()`, `buildPublicPageMetadata()`, `metadataBase` |
 | Title links & snippets | Unique `title` + `description` per public route |
-| Structured data | `RootJsonLd`: WebSite, Organization, WebPage, SoftwareApplication, FAQPage (`lib/landing-faq.ts`) |
+| Structured data | `RootJsonLd`: WebSite, Organization (`sameAs` from footer social + store URLs), WebPage, SoftwareApplication, FAQPage (`lib/landing-faq.ts`) |
 | Breadcrumbs | `BreadcrumbJsonLd` on `/privacy`, `/terms` |
 | Site identity | `app/manifest.ts`, favicons in `app/layout.tsx` |
 | Social previews | Open Graph + Twitter images (`/icon.svg`) |
+| AI / LLM briefing | `app/llms.txt/route.ts` → `/llms.txt` |
+| AI-visibility pages | `/teams`, `/rate-your-manager`, `/professionals`, `/compare`, `/ar/qatar`, `/ar/uae`, `/ar/saudi-arabia` in sitemap (`lib/ai-visibility-pages.ts`) |
+| EN-only marketing | `ENGLISH_ONLY_PATHS` stay EN/LTR via `providers.tsx` (language control can still send users to `/ar`) |
 | Block private app areas | `robots.txt` disallows settings, dashboards, invite tokens |
 | Monitor | Search Console + optional `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` |
 
@@ -31,8 +34,11 @@ Based on [Google’s SEO Starter Guide](https://developers.google.com/search/doc
 4. URL Inspection → `https://raytme.me/` → **Request indexing**.
 5. After 48–72h, check `site:raytme.me` and GSC **Pages** / **Performance**.
 
-## What still drives rankings (not changed here)
+## What still drives rankings
 
-Google: **helpful, unique, people-first content** and **links from other sites**. That is already on the landing page; we did not rewrite it per your request. Long-term growth = content + backlinks + GSC monitoring—not meta tags alone.
+Google: **helpful, unique, people-first content** and **links from other sites**. Long-term growth = content + backlinks + GSC monitoring—not meta tags alone.
 
-See also: [SEO_AND_SEARCH_CONSOLE.md](./SEO_AND_SEARCH_CONSOLE.md).
+See also:
+
+- [SEO_AND_SEARCH_CONSOLE.md](./SEO_AND_SEARCH_CONSOLE.md) — property setup and verification
+- [AI_VISIBILITY_OPS.md](./AI_VISIBILITY_OPS.md) — Cloudflare AI bots + Bing/GSC sitemap ops

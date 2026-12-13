@@ -1,5 +1,7 @@
 # Premium Business Dashboard — implementation plan
 
+> **Historical snapshot (Nov 2026).** Not a living contract. Use `docs/PROJECT-INDEX.md` for current behavior.
+
 ## Chart library
 
 Use **Recharts 2.15** already on the website. Line + area for reputation history, grouped bars for period comparison and category averages, bars for rating volume. `isAnimationActive={false}`, `accessibilityLayer` where supported, tabular fallback under each chart.

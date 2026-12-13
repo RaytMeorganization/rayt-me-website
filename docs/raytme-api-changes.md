@@ -1,5 +1,7 @@
 # RaytME API changes — Business analytics and meeting location
 
+> **Historical snapshot (Nov 2026).** Not a living contract. Use `docs/PROJECT-INDEX.md` for current behavior.
+
 Envelope is unchanged: `{ success: true, data }` | `{ success: false, error }`.
 
 ## Business (cookie or Bearer, `BUSINESS_ADMIN` + org admin membership)

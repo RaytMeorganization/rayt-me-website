@@ -1,5 +1,7 @@
 # RaytME codebase audit — premium Business Dashboard expansion
 
+> **Historical snapshot (Nov 2026).** Not a living contract. Use `docs/PROJECT-INDEX.md` for current behavior.
+
 Audit date: 7 November 2026. Scoped to the three sibling packages under this workspace.
 
 ## Stack (confirmed)
