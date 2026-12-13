@@ -24,10 +24,9 @@ test('Basic, Pro, and Business lists match the published plan matrix', () => {
 
   assert.ok(MARKETING_PLAN_FEATURES.pro.includes('60 ratings given / month'))
   assert.ok(MARKETING_PLAN_FEATURES.pro.includes('Up to 3 communities'))
-  assert.ok(MARKETING_PLAN_FEATURES.pro.includes('Option to submit ratings anonymously'))
   assert.ok(MARKETING_PLAN_FEATURES.pro.includes('Custom AI-generated card theme'))
   assert.equal(
-    MARKETING_PLAN_FEATURES.pro.some(line => /Admin dashboard|Custom development/i.test(line)),
+    MARKETING_PLAN_FEATURES.pro.some(line => /anonymously|Admin dashboard|Custom development/i.test(line)),
     false,
   )
 
@@ -35,4 +34,8 @@ test('Basic, Pro, and Business lists match the published plan matrix', () => {
   assert.ok(MARKETING_PLAN_FEATURES.business.includes('Admin dashboard to view and manage all employees'))
   assert.ok(MARKETING_PLAN_FEATURES.business.some(line => /Custom development on request/.test(line)))
   assert.ok(MARKETING_PLAN_FEATURES.business.includes('Unlimited profile visitors for every employee'))
+  assert.equal(
+    MARKETING_PLAN_FEATURES.business.some(line => /anonymously/i.test(line)),
+    false,
+  )
 })

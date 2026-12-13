@@ -29,7 +29,6 @@ export const MARKETING_PLAN_FEATURES = {
     'Up to 3 communities',
     'Custom AI-generated card theme',
     'Company logo and website link on the card',
-    'Option to submit ratings anonymously',
   ],
   business: [
     'Public digital business card for every employee',
@@ -43,7 +42,6 @@ export const MARKETING_PLAN_FEATURES = {
     'Up to 3 communities per employee',
     'Custom AI-generated card theme',
     'Company logo and website link on every employee card, managed by admin',
-    'Option to submit ratings anonymously',
     'Admin dashboard to view and manage all employees',
     'Employee performance overview: score progression, ratings received and given, and full rating details',
     'Complete team ratings history, filterable by period and by employee',
@@ -75,7 +73,6 @@ export const MARKETING_PLAN_FEATURE_AR: Record<string, string> = {
   'Company logo and website link on the card': 'شعار الشركة ورابط موقعها على البطاقة',
   'Company logo and website link on every employee card, managed by admin':
     'شعار الشركة ورابط موقعها على بطاقة كل موظف، بإدارة المسؤول',
-  'Option to submit ratings anonymously': 'إمكانية إرسال التقييمات دون كشف الهوية',
   'Admin dashboard to view and manage all employees': 'لوحة إدارة لعرض جميع الموظفين وإدارتهم',
   'Employee performance overview: score progression, ratings received and given, and full rating details':
     'نظرة على أداء الموظفين: تطور الدرجة، والتقييمات المستلمة والممنوحة، وتفاصيل التقييم كاملة',

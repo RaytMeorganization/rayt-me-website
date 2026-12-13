@@ -39,8 +39,8 @@ export function Providers({ children, initialLocale = 'en' }: { children: React.
     const { locale: urlLocale, path } = splitLocalePath(window.location.pathname)
     // English-only solution pages stay LTR English even if Arabic was saved earlier.
     if (urlLocale === 'en' && isEnglishOnlyPath(path)) {
-      setLocaleState('en')
-      return
+      const timer = window.setTimeout(() => setLocaleState('en'), 0)
+      return () => window.clearTimeout(timer)
     }
     if (isLocalizedPath(path)) {
       // Pages with their own Arabic URL: the URL decides; a saved Arabic preference opens /ar.
